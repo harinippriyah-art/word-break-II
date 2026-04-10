@@ -1,0 +1,26 @@
+import java.util.*;
+
+public class Solution {
+    Map<String, List<String>> memo = new HashMap<>();
+
+    public List<String> wordBreak(String s, List<String> wordDict) {
+        if (memo.containsKey(s)) return memo.get(s);
+        
+        List<String> res = new ArrayList<>();
+        for (String word : wordDict) {
+            if (s.startsWith(word)) {
+                if (s.length() == word.length()) {
+                    res.add(word);
+                } else {
+                    List<String> subList = wordBreak(s.substring(word.length()), wordDict);
+                    for (String sub : subList) {
+                        res.add(word + " " + sub);
+                    }
+                }
+            }
+        }
+        
+        memo.put(s, res);
+        return res;
+    }
+}
